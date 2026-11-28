@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make your mug · Monili VLR shop</title>
+<meta name="description" content="Design a white ceramic mug and turn it in 3D before you order: your image or text wrapped around the mug.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1A1A;--paper:#FFFFFF;--sun:#FFB703;--grey:#4D4D4D;--soft:#F5F5F2;--hair:#E6E6E6}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;font:15px/1.4 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--ink)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--hair)}
+.top a.back{text-decoration:none;font-weight:800;font-size:1.2rem;padding:4px 8px}
+.top .name{display:flex;flex-direction:column;min-width:0;flex:1}.top .name small{color:var(--grey)}
+.mode{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.mode button{border:0;background:none;font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer}
+.mode button.on{background:var(--ink);color:#fff}
+.work{flex:1;display:grid;grid-template-columns:76px 340px 1fr;min-height:0;padding-bottom:70px}
+.rail{border-right:1px solid var(--hair);padding:10px 0;display:flex;flex-direction:column}
+.rail button{border:0;background:none;font-size:.72rem;font-weight:700;color:var(--grey);padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:12px;margin:2px 8px}
+.rail button i{font-style:normal;font-size:20px;line-height:1}
+.rail button.on{background:var(--ink);color:#fff}
+.panel{border-right:1px solid var(--hair);padding:18px 18px 24px;overflow:auto}
+.pane{display:none}.pane.on{display:block}
+.panel h3{margin:0 0 8px;font-size:.95rem}.sec{margin:0 0 20px}
+.hint{color:var(--grey);font-size:.83rem;margin:6px 0 12px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9c1b3;cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--sun)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1.5px solid var(--hair);background:#fff;border-radius:14px;padding:9px 4px;font-weight:800;font-size:.8rem;cursor:pointer}
+.seg button.on{border-color:var(--ink);background:var(--soft)}
+.upbtn{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--hair);border-radius:16px;padding:14px;font-weight:800;cursor:pointer;background:var(--soft)}
+.upbtn input{display:none}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs button{aspect-ratio:1;border:1.5px solid var(--hair);border-radius:12px;background:var(--soft);padding:6px;cursor:pointer}
+.thumbs button img{width:100%;height:100%;object-fit:contain}
+.field{display:grid;gap:8px}
+.field input[type=text],.field select{padding:10px 12px;border:1.5px solid var(--hair);border-radius:12px;background:#fff}
+.row{display:flex;gap:8px;align-items:center}
+.row select{flex:1}
+input[type=color]{width:44px;height:40px;border:1.5px solid var(--hair);border-radius:10px;padding:2px;background:#fff}
+label.rng{display:grid;gap:4px;font-size:.82rem;font-weight:700;color:var(--grey)}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font-weight:700;background:var(--sun);color:var(--ink);border:0;border-radius:999px;padding:11px 18px;cursor:pointer}
+.btn.ghost{background:var(--soft)}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;min-width:0;background:linear-gradient(180deg,#fff 0%,#F7F6F2 100%)}
+.view3d{position:relative;width:min(100%,620px,62vh);aspect-ratio:1;touch-action:none;cursor:grab}
+.view3d:active{cursor:grabbing}
+.view3d canvas{width:100%!important;height:100%!important;display:block}
+.view3d .floor{position:absolute;left:22%;right:22%;bottom:13%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),rgba(0,0,0,0));pointer-events:none}
+.flat{width:min(100%,760px)}
+.flat .strip{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--hair)}
+.flat canvas{width:100%;display:block}
+.flat .gap{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(26,26,26,.07) 0 8px,rgba(26,26,26,0) 8px 16px)}
+.flat .cap{display:flex;justify-content:space-between;color:var(--grey);font-size:.8rem;margin-top:8px}
+.hint3d{color:var(--grey);font-size:.8rem;margin:8px 0 0}
+.views{display:flex;gap:8px;margin-top:14px}
+.views button{border:1.5px solid var(--hair);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;font-size:.82rem}
+.views button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--hair);display:flex;align-items:center;gap:12px;padding:10px 16px;z-index:5}
+.bar .sum{flex:1;min-width:0;font-size:.82rem;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tot{font-weight:800;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(26,26,26,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.modal form{background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%;display:grid;gap:10px}
+.modal input{padding:11px 12px;border:1.5px solid var(--hair);border-radius:12px}
+.modal small{color:var(--grey)}.modal .ok{font-weight:800;margin:0}
+.fn{font-size:.72rem;line-height:1.35;color:var(--grey)}.fn a{color:#8A5A00}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (max-width:900px){
+  .work{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .rail{flex-direction:row;border-right:0;border-bottom:1px solid var(--hair);overflow-x:auto;padding:6px}
+  .rail button{margin:0 4px;min-width:64px}
+  .panel{border-right:0;border-bottom:1px solid var(--hair);order:3}
+  .stage{order:2;padding:12px 16px}
+  .top .name small{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html" aria-label="Back to the shop">←</a>
+  <div class="name"><b>White ceramic mug</b><small>Your design on a white mug · turn it in 3D</small></div>
+  <div class="mode" role="group" aria-label="View"><button type="button" class="on" data-mode="edit">Edit</button><button type="button" data-mode="preview">Preview</button></div>
+</header>
+
+<div class="work">
+  <nav class="rail" aria-label="Tools">
+    <button type="button" class="on" data-pane="design"><i>☕</i>Mug</button>
+    <button type="button" data-pane="upload"><i>⬆</i>Upload</button>
+    <button type="button" data-pane="text"><i>T</i>Text</button>
+    <button type="button" data-pane="graphics"><i>✦</i>Graphics</button>
+  </nav>
+
+  <aside class="panel">
+    <div class="pane on" data-pane="design">
+      <div class="sec"><h3>Where it is printed</h3>
+        <div class="seg" id="layout"><button type="button" data-l="one">One side</button><button type="button" class="on" data-l="both">Both sides</button><button type="button" data-l="wrap">All around</button></div>
+        <p class="hint">"Both sides" puts your design on the side you see when you hold the mug with your right hand, and the side others see.</p>
+      </div>
+      <div class="sec"><h3>Background colour</h3><div class="colors" id="bg"></div></div>
+      <div class="sec"><h3>Size and height</h3>
+        <label class="rng">Size<input type="range" id="scale" min="30" max="100" value="80"></label>
+        <label class="rng">Height<input type="range" id="ypos" min="-40" max="40" value="0"></label>
+      </div>
+    </div>
+    <div class="pane" data-pane="upload">
+      <label class="upbtn"><input type="file" id="file" accept="image/png,image/svg+xml,image/webp,image/jpeg">⬆ Upload a file</label>
+      <p class="hint">PNG with a transparent background, or SVG, JPG. A wide image works best for "All around".</p>
+      <p class="hint" id="upmsg" hidden></p>
+    </div>
+    <div class="pane" data-pane="text">
+      <div class="field">
+        <input type="text" id="txt" placeholder="Type your text" maxlength="40">
+        <div class="row"><select id="font" aria-label="Font"><option>Arial Black</option><option>Georgia</option><option>Impact</option><option>Courier New</option><option>Trebuchet MS</option><option>Brush Script MT</option></select><input type="color" id="tcol" value="#1A1A1A" aria-label="Text colour"></div>
+        <label class="rng">Text height<input type="range" id="typos" min="-45" max="45" value="30"></label>
+        <button type="button" class="btn ghost" id="clearTxt">Remove text</button>
+      </div>
+    </div>
+    <div class="pane" data-pane="graphics">
+      <div class="sec"><h3>Our designs</h3><div class="thumbs" id="thumbs"><button type="button" data-src="assets/designs/vertex-barcelona.svg" title="Vertex Barcelona"><img src="assets/designs/vertex-barcelona.svg" alt="Vertex Barcelona"></button></div></div>
+      <button type="button" class="btn ghost" id="clearImg">Remove image</button>
+    </div>
+  </aside>
+
+  <section class="stage">
+    <div class="view3d" id="v3d" tabindex="0" aria-label="3D mug, drag or use the arrow keys to turn it"><div class="floor"></div></div>
+    <div class="flat" id="flat" hidden><div class="strip" id="strip"></div><div class="cap"><span>Handle</span><span>Print area, unrolled</span><span>Handle</span></div></div>
+    <p class="hint3d" id="hint3d">Drag to turn · arrow keys</p>
+    <div class="views" role="group" aria-label="Preview"><button type="button" class="on" data-v="3d">3D</button><button type="button" data-v="flat">Flat</button></div>
+  </section>
+</div>
+
+<div class="bar"><span class="sum" id="sum"></span><span class="tot">Price at checkout</span><button type="button" class="btn" id="cart">Tell me when I can order</button></div>
+
+<div class="modal" id="modal"><form id="wantf"><p>Orders are not open yet. Leave your email: we write as soon as you can order this mug, exactly as it is.</p><input type="email" required placeholder="email" autocomplete="email"><button type="submit" class="btn">Notify me</button><p class="ok" hidden></p><small>Shipping and availability per country are checked at checkout.</small><small class="fn">Controller: VertexHub. Purpose: to notify you or send you what you ask for. Rights: access, rectification, erasure and the others, through the contact form at monili-vlr.github.io/#contact. <a href="https://vertexhub.monili-vlr.workers.dev/privacy?lang=en">Privacy</a></small></form></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  // The print is drawn on one canvas that wraps the whole mug: x = 0 and x = CW meet at the handle.
+  var CW=2400,CH=1000,GAP=0.08;
+  var S={layout:'both',bg:'#ffffff',img:null,imgName:'',scale:.8,y:0,text:'',font:'Arial Black',tcol:'#1A1A1A',ty:.3};
+  var BG=[['#ffffff','White'],['#1A1A1A','Black'],['#1f2a44','Navy'],['#c8102e','Red'],['#FFB703','Sun'],['#a7c7e7','Light blue'],['#d9c7a7','Sand'],['#1f4d2c','Forest']];
+  var bgBox=$('#bg');
+  BG.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='sw'+(k?'':' on');b.style.background=c[0];b.title=c[1];b.setAttribute('aria-label',c[1]);b.onclick=function(){$$('#bg .sw').forEach(function(x){x.classList.toggle('on',x===b)});S.bg=c[0];draw()};bgBox.appendChild(b)});
+
+  var cv=document.createElement('canvas');cv.width=CW;cv.height=CH;var ctx=cv.getContext('2d');
+  $('#strip').appendChild(cv);
+  // the hatched bands show the strip by the handle that stays white
+  ['left','right'].forEach(function(side){var g=document.createElement('div');g.className='gap';g.style[side]='0';g.style.width=(GAP*100)+'%';$('#strip').appendChild(g)});
+
+  function slots(){
+    // centres in u (0..1 around the mug); 0.75 faces you with the handle on the right
+    if(S.layout==='one')return [{u:.75,w:.4}];
+    if(S.layout==='both')return [{u:.25,w:.38},{u:.75,w:.38}];
+    return [{u:.5,w:1-2*GAP}];
+  }
+  function draw(){
+    ctx.clearRect(0,0,CW,CH);
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,CW,CH);
+    ctx.fillStyle=S.bg;ctx.fillRect(CW*GAP,0,CW*(1-2*GAP),CH);
+    slots().forEach(function(s){
+      var sw=s.w*CW,cx=s.u*CW;
+      if(S.img){
+        var iw=S.img.naturalWidth||S.img.width||600,ih=S.img.naturalHeight||S.img.height||400;
+        var k=Math.min(sw*S.scale/iw,CH*S.scale/ih),w=iw*k,h=ih*k;
+        ctx.drawImage(S.img,cx-w/2,CH/2-h/2-S.y*CH,w,h);
+      }
+      if(S.text){
+        var fs=Math.min(CH*.16,sw*1.15/Math.max(4,S.text.length));
+        ctx.font=(S.font==='Arial Black'||S.font==='Impact'?'900 ':'700 ')+fs+'px "'+S.font+'", sans-serif';
+        ctx.fillStyle=S.tcol;ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(S.text,cx,CH/2-S.ty*CH);
+      }
+    });
+    if(tex)tex.needsUpdate=true;
+    var parts=['White ceramic mug',{one:'one side',both:'both sides',wrap:'all around'}[S.layout]];
+    if(S.imgName)parts.push(S.imgName);if(S.text)parts.push('“'+S.text+'”');
+    $('#sum').textContent=parts.join(' · ');
+  }
+
+  // ---- 3D: a mug built from simple shapes, the print canvas as the texture of the outer wall
+  var tex=null,renderer,scene,camera,mug,yaw=-.65,pitch=.18,vy=0,dragging=false,lastX=0,lastY=0,auto=true;
+  function init3d(){
+    var box=$('#v3d');
+    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){box.hidden=true;$('#flat').hidden=false;$('#hint3d').textContent='3D is not available on this device: here is the print unrolled.';return}
+    renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+    renderer.outputEncoding=THREE.sRGBEncoding;
+    box.insertBefore(renderer.domElement,box.firstChild);
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(28,1,.1,100);camera.position.set(0,0,10.5);
+    scene.add(new THREE.HemisphereLight(0xffffff,0xd8d4cc,.75));
+    var key=new THREE.DirectionalLight(0xffffff,.65);key.position.set(-3,4,5);scene.add(key);
+    var rim=new THREE.DirectionalLight(0xffffff,.35);rim.position.set(4,2,-3);scene.add(rim);
+    tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    var R=1,H=2.3,T=.06;
+    var ceramic=new THREE.MeshPhongMaterial({color:0xffffff,shininess:90,specular:0x333333});
+    mug=new THREE.Group();
+    // outer wall: the seam (u = 0) points to the handle on +x
+    var outer=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H,128,1,true,Math.PI/2,Math.PI*2),new THREE.MeshPhongMaterial({map:tex,shininess:90,specular:0x333333}));
+    mug.add(outer);
+    var inner=new THREE.Mesh(new THREE.CylinderGeometry(R-T,R-T,H-.02,96,1,true),new THREE.MeshPhongMaterial({color:0xffffff,shininess:60,specular:0x222222,side:THREE.BackSide}));
+    mug.add(inner);
+    var lip=new THREE.Mesh(new THREE.TorusGeometry(R-T/2,T/2,12,128),ceramic);lip.rotation.x=Math.PI/2;lip.position.y=H/2;mug.add(lip);
+    var floorIn=new THREE.Mesh(new THREE.CircleGeometry(R-T,64),ceramic);floorIn.rotation.x=-Math.PI/2;floorIn.position.y=-H/2+.18;mug.add(floorIn);
+    var bottom=new THREE.Mesh(new THREE.CircleGeometry(R,64),ceramic);bottom.rotation.x=Math.PI/2;bottom.position.y=-H/2;mug.add(bottom);
+    var handle=new THREE.Mesh(new THREE.TorusGeometry(.52,.1,24,64,Math.PI),ceramic);handle.rotation.z=-Math.PI/2;handle.position.set(R-.04,.05,0);handle.scale.set(1.05,1,1);mug.add(handle);
+    scene.add(mug);
+    function size(){var w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+    size();addEventListener('resize',size);
+    box.addEventListener('pointerdown',function(e){dragging=true;auto=false;lastX=e.clientX;lastY=e.clientY;vy=0;box.setPointerCapture(e.pointerId)});
+    box.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw+=dx*.01;vy=dx*.01;pitch=Math.max(-.2,Math.min(.6,pitch+dy*.005))});
+    box.addEventListener('pointerup',function(){dragging=false});box.addEventListener('pointercancel',function(){dragging=false});
+    box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){yaw-=.25;auto=false}else if(e.key==='ArrowRight'){yaw+=.25;auto=false}else if(e.key==='ArrowUp'){pitch=Math.min(.6,pitch+.08)}else if(e.key==='ArrowDown'){pitch=Math.max(-.2,pitch-.08)}else return;e.preventDefault()});
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function loop(){
+      if(!dragging){yaw+=vy;vy*=.93;if(auto&&!reduce)yaw+=.004}
+      mug.rotation.y=yaw;mug.rotation.x=pitch;
+      renderer.render(scene,camera);requestAnimationFrame(loop);
+    })();
+  }
+
+  // ---- panels
+  function showPane(k){$$('.rail button').forEach(function(x){x.classList.toggle('on',x.dataset.pane===k)});$$('.pane').forEach(function(p){p.classList.toggle('on',p.dataset.pane===k)})}
+  $$('.rail button').forEach(function(b){b.addEventListener('click',function(){showPane(b.dataset.pane)})});
+  $$('#layout button').forEach(function(b){b.addEventListener('click',function(){$$('#layout button').forEach(function(x){x.classList.toggle('on',x===b)});S.layout=b.dataset.l;draw()})});
+  $('#scale').oninput=function(){S.scale=this.value/100;draw()};
+  $('#ypos').oninput=function(){S.y=this.value/100;draw()};
+  function setImg(src,name){var im=new Image();im.onload=function(){S.img=im;S.imgName=name;draw()};im.onerror=function(){var m=$('#upmsg');m.hidden=false;m.textContent='This file could not be read.'};im.src=src}
+  $('#file').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var m=$('#upmsg');
+    var r=new FileReader();r.onload=function(){setImg(r.result,f.name.replace(/\.[^.]+$/,'').slice(0,30));var t=new Image();t.onload=function(){m.hidden=false;m.textContent=t.naturalWidth<1200&&!/svg/.test(f.type)?'Low resolution ('+t.naturalWidth+' px wide): it may print blurry.':'Good resolution.'};t.src=r.result};r.readAsDataURL(f);this.value=''});
+  $$('#thumbs button').forEach(function(b){b.addEventListener('click',function(){setImg(b.dataset.src,b.title)})});
+  $('#clearImg').onclick=function(){S.img=null;S.imgName='';draw()};
+  $('#txt').oninput=function(){S.text=this.value.trim();draw()};
+  $('#font').onchange=function(){S.font=this.value;draw()};
+  $('#tcol').oninput=function(){S.tcol=this.value;draw()};
+  $('#typos').oninput=function(){S.ty=this.value/100;draw()};
+  $('#clearTxt').onclick=function(){$('#txt').value='';S.text='';draw()};
+  $$('.views button').forEach(function(b){b.addEventListener('click',function(){$$('.views button').forEach(function(x){x.classList.toggle('on',x===b)});var flat=b.dataset.v==='flat';$('#flat').hidden=!flat;$('#v3d').hidden=flat;$('#hint3d').hidden=flat})});
+  $$('.mode button').forEach(function(b){b.addEventListener('click',function(){$$('.mode button').forEach(function(x){x.classList.toggle('on',x===b)});var pv=b.dataset.mode==='preview';$('.rail').hidden=pv;$('.panel').hidden=pv;$('.work').style.gridTemplateColumns=pv?'1fr':''})});
+  // ---- waiting list (orders are not open yet)
+  $('#cart').onclick=function(){$('#modal').classList.add('on');$('#wantf input').focus()};
+  $('#modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')$('#modal').classList.remove('on')});
+  $('#wantf').addEventListener('submit',function(e){e.preventDefault();var f=this,msg=f.querySelector('.ok'),btn=f.querySelector('button');btn.disabled=true;
+    fetch('https://vertexhub.monili-vlr.workers.dev/shop/want',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.querySelector('input').value,product:'mug',design:(S.imgName||S.text||'blank').slice(0,120),color:S.bg,size:S.layout,lang:'en'})})
+      .then(function(r){return r.json()}).then(function(j){msg.hidden=false;msg.textContent=j.ok?'Done: we will write to you.':'Something went wrong, try again later.';btn.disabled=!!j.ok})
+      .catch(function(){msg.hidden=false;msg.textContent='Something went wrong, try again later.';btn.disabled=false})});
+
+  if(window.THREE)init3d();else{$('#v3d').hidden=true;$('#flat').hidden=false}
+  setImg('assets/designs/vertex-barcelona.svg','Vertex Barcelona');
+  draw();
+})();
+</script>
+</body>
+</html>
