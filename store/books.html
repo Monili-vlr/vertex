@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books for designers · Monili VLR</title>
+<meta name="description" content="Books on architecture, digital design tools and the philosophy of designing what comes next, chosen for people who design with Gapsman.">
+<link rel="stylesheet" href="https://monili-vlr.github.io/mobile.css">
+<style>
+:root{--bg:#120a0d;--panel:#1b0f14;--card:#22131a;--line:#3b2530;--text:#e9dfd8;--muted:#b5a39b;--amber:#E8B04A;--amber2:#F7D58A;--crimson:#7A2443;--paper:#F6F1EA;--r:14px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--amber2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:800;font-size:.9rem}
+.pill:hover{border-color:var(--amber)}
+header nav{display:flex;gap:16px;margin-left:auto}
+header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.92rem}
+header nav a[aria-current]{color:var(--text)}
+.hero{padding:56px 0 28px}
+.kicker{font:700 .75rem/1 ui-monospace,"Cascadia Code",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0 14px;font-weight:800;max-width:16ch}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font:700 .85rem/1 inherit;cursor:pointer}
+.filters button.on{background:var(--amber);border-color:var(--amber);color:#1a0f08}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:18px 0 40px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:3/4;padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--paper);position:relative}
+.cover b{font-size:1.25rem;line-height:1.15;font-weight:800;text-wrap:balance}
+.cover span{font:600 .78rem/1.3 ui-monospace,"Cascadia Code",monospace;opacity:.85}
+.cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:rgba(0,0,0,.25)}
+.info{padding:14px 16px 16px;display:grid;gap:8px;flex:1}
+.info .meta{color:var(--muted);font-size:.84rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags i{font:600 .7rem/1 ui-monospace,monospace;font-style:normal;color:var(--amber2);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.why{font-size:.9rem;margin:0}
+.res{margin-top:auto;border:0;border-radius:999px;background:var(--amber);color:#1a0f08;font:800 .9rem/1 inherit;padding:11px 14px;cursor:pointer}
+.res:hover{background:var(--amber2)}
+.empty{color:var(--muted);padding:30px 0}
+.gap{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:0 0 40px}
+.gap h2{margin:0 0 6px;font-size:1.3rem}.gap p{margin:0;color:var(--muted)}
+.gap a{display:inline-block;background:var(--amber);color:#1a0f08;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 18px;white-space:nowrap}
+.note{color:var(--muted);font-size:.84rem;border-top:1px solid var(--line);padding:18px 0 40px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.modal form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:440px;width:100%;display:grid;gap:10px}
+.modal input{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text)}
+.modal small{color:var(--muted)}
+[data-related] .rel{background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+[data-related] .rel small{color:var(--muted)!important}[data-related] .rel-d{color:var(--amber)!important}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (max-width:640px){.gap{grid-template-columns:1fr}header nav{margin-left:0;width:100%;padding-bottom:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="pill" href="https://monili-vlr.github.io/">Monili VLR</a>
+  <nav aria-label="Store"><a href="index.html">Store</a><a href="books.html" aria-current="page">Books</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">Books for designers</span>
+    <h1>Read how the future gets designed.</h1>
+    <p class="lead">Architecture, digital tools and the ideas behind them. Each book is here for one reason, written under its title. Reserve it on this page: we write when it can be ordered, at the price fixed by its publisher.</p>
+    <div class="filters" id="filters" role="group" aria-label="Topic"></div>
+  </section>
+  <section class="grid" id="grid" aria-live="polite"><p class="empty">Loading the books…</p></section>
+
+  <section class="gap">
+    <div><h2>Model what you read</h2><p>Gapsman turns words, plans and sketches into a buildable 3D model and a photographic render, inside ChatGPT.</p></div>
+    <a href="https://monili-vlr.github.io/gapsman/">Gapsman →</a>
+  </section>
+
+  <div data-related data-dept="books" data-tags="architecture,computational,design-tools" data-title="Also in the store"></div>
+
+  <p class="note">Every title, author, publisher and ISBN on this page was checked on the page of its publisher or of the publisher's distributor. Orders are not open yet: reserving costs nothing and commits you to nothing.</p>
+</main>
+
+<div class="modal" id="modal"><form id="wantf"><p id="wantt">Reserve this book</p><input type="email" required placeholder="email" autocomplete="email"><button type="submit" class="res">Reserve</button><p class="ok" hidden></p><small>Controller: Monili VLR. Purpose: to tell you when you can order this book. Rights: access, rectification, erasure and the others, through the contact form at monili-vlr.github.io/#contact.</small></form></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var TOPIC={architecture:'Architecture',computational:'Computational design','design-tools':'Digital tools',philosophy:'Philosophy',future:'Future',barcelona:'Barcelona',gaudi:'Gaudí',ai:'AI',fabrication:'Fabrication',urbanism:'Urbanism'};
+  var COVERS=['#7A2443','#3b2530','#5a3a1c','#2c3a4a','#4a2a3a','#1f3a33'];
+  var books=[],topic='';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function render(){
+    var list=books.filter(function(b){return !topic||b.tags.indexOf(topic)>=0});
+    $('#grid').innerHTML=list.length?list.map(function(b,k){
+      var c=COVERS[(b.title.length+k)%COVERS.length];
+      return '<article class="book" id="isbn-'+esc(b.isbn13)+'"><div class="cover" style="background:linear-gradient(160deg,'+c+' 0%,#120a0d 140%)"><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span></div>'+
+        '<div class="info"><div class="meta">'+esc(b.publisher)+' · '+esc(b.year)+' · ISBN '+esc(b.isbn13)+'</div>'+
+        (b.why?'<p class="why">'+esc(b.why)+'</p>':'')+
+        '<div class="tags">'+b.tags.map(function(t){return '<i>'+esc(TOPIC[t]||t)+'</i>'}).join('')+'</div>'+
+        '<button type="button" class="res" data-isbn="'+esc(b.isbn13)+'" data-title="'+esc(b.title)+'">Reserve</button></div></article>';
+    }).join(''):'<p class="empty">No book on this topic yet.</p>';
+  }
+  fetch('catalog.json').then(function(r){return r.json()}).then(function(cat){
+    books=cat.items.filter(function(i){return i.dept==='books'});
+    var used={};books.forEach(function(b){b.tags.forEach(function(t){used[t]=1})});
+    var f=$('#filters');f.innerHTML='<button type="button" class="on" data-t="">All</button>'+Object.keys(TOPIC).filter(function(t){return used[t]}).map(function(t){return '<button type="button" data-t="'+t+'">'+TOPIC[t]+'</button>'}).join('');
+    f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;topic=b.dataset.t;[].forEach.call(f.children,function(x){x.classList.toggle('on',x===b)});render()});
+    render();
+    if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el){el.scrollIntoView({block:"center"});el.style.outline="2px solid #E8B04A"}}
+  }).catch(function(){$('#grid').innerHTML='<p class="empty">The list could not be loaded. Try again in a moment.</p>'});
+  var current=null;
+  $('#grid').addEventListener('click',function(e){var b=e.target.closest('.res');if(!b)return;current=b.dataset;$('#wantt').textContent='Reserve “'+b.dataset.title+'”';$('#modal').classList.add('on');$('#wantf input').focus()});
+  $('#modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')$('#modal').classList.remove('on')});
+  $('#wantf').addEventListener('submit',function(e){e.preventDefault();var f=this,msg=f.querySelector('.ok'),btn=f.querySelector('button');btn.disabled=true;
+    fetch('https://vertexhub.monili-vlr.workers.dev/shop/want',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.querySelector('input').value,product:'book',design:('isbn:'+current.isbn+' '+current.title).slice(0,120),lang:'en'})})
+      .then(function(r){return r.json()}).then(function(j){msg.hidden=false;msg.textContent=j.ok?'Reserved: we will write to you.':'Something went wrong, try again later.';btn.disabled=!!j.ok})
+      .catch(function(){msg.hidden=false;msg.textContent='Something went wrong, try again later.';btn.disabled=false})});
+})();
+</script>
+<script src="related.js" defer></script>
+</body>
+</html>

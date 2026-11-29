@@ -1,0 +1,248 @@
+{
+  "_note": "One file drives the whole store: departments are the vertical sections; items carry topics (tags) from the fixed vocabulary below, and related.js links two departments only through a shared topic. A new product type = a new department or new items here, no code change.",
+  "vocabulary": [
+    "personalised",
+    "travel",
+    "barcelona",
+    "gaudi",
+    "architecture",
+    "computational",
+    "design-tools",
+    "philosophy",
+    "future",
+    "ai",
+    "fabrication",
+    "urbanism"
+  ],
+  "departments": [
+    {
+      "id": "make",
+      "name": "Make yours",
+      "blurb": "Tees and mugs printed one by one, with your image or your words.",
+      "url": "../shop/",
+      "tags": [
+        "personalised",
+        "travel",
+        "barcelona"
+      ]
+    },
+    {
+      "id": "books",
+      "name": "Books",
+      "blurb": "Architecture, digital tools and the philosophy of designing what comes next. Chosen for people who design with Gapsman.",
+      "url": "books.html",
+      "tags": [
+        "architecture",
+        "computational",
+        "design-tools",
+        "philosophy",
+        "future"
+      ]
+    },
+    {
+      "id": "best",
+      "name": "Best sellers",
+      "blurb": "Objects people are buying right now, picked from several sources and checked one by one before they reach this page.",
+      "url": "best.html",
+      "status": "soon",
+      "tags": []
+    }
+  ],
+  "items": [
+    {
+      "id": "tee",
+      "dept": "make",
+      "title": "Make your tee",
+      "sub": "Front, back, sleeves and label",
+      "url": "../shop/make.html",
+      "tags": [
+        "personalised",
+        "barcelona",
+        "travel"
+      ]
+    },
+    {
+      "id": "mug",
+      "dept": "make",
+      "title": "Make your mug",
+      "sub": "One side, both sides or all around, in 3D",
+      "url": "../shop/mug.html",
+      "tags": [
+        "personalised",
+        "barcelona",
+        "travel"
+      ]
+    },
+    {
+      "id": "isbn-9780262534024",
+      "dept": "books",
+      "title": "The Second Digital Turn: Design Beyond Intelligence",
+      "sub": "Mario Carpo",
+      "author": "Mario Carpo",
+      "publisher": "The MIT Press",
+      "year": 2017,
+      "isbn13": "9780262534024",
+      "why": "It argues that digital tools have moved from helping architects make things to changing how they think and design.",
+      "source": "https://www.penguinrandomhouse.com/books/657770/the-second-digital-turn-by-mario-carpo/",
+      "url": "books.html#isbn-9780262534024",
+      "tags": [
+        "architecture",
+        "computational",
+        "philosophy",
+        "ai",
+        "fabrication"
+      ]
+    },
+    {
+      "id": "isbn-9780262545150",
+      "dept": "books",
+      "title": "Beyond Digital: Design and Automation at the End of Modernity",
+      "sub": "Mario Carpo",
+      "author": "Mario Carpo",
+      "publisher": "The MIT Press",
+      "year": 2023,
+      "isbn13": "9780262545150",
+      "why": "It asks what design means once automation and digital making replace the mass-produced standards of the industrial age.",
+      "source": "https://penguinrandomhouse.com/books/718139/beyond-digital-by-mario-carpo",
+      "url": "books.html#isbn-9780262545150",
+      "tags": [
+        "architecture",
+        "computational",
+        "philosophy",
+        "future",
+        "fabrication"
+      ]
+    },
+    {
+      "id": "isbn-9780262515801",
+      "dept": "books",
+      "title": "The Alphabet and the Algorithm",
+      "sub": "Mario Carpo",
+      "author": "Mario Carpo",
+      "publisher": "The MIT Press",
+      "year": 2011,
+      "isbn13": "9780262515801",
+      "why": "It traces how digital tools ended the age of identical copies and opened design to mass customisation and collaboration.",
+      "source": "https://www.penguin.com.au/books/the-alphabet-and-the-algorithm-9780262515801",
+      "url": "books.html#isbn-9780262515801",
+      "tags": [
+        "architecture",
+        "computational",
+        "philosophy",
+        "fabrication"
+      ]
+    },
+    {
+      "id": "isbn-9780262546782",
+      "dept": "books",
+      "title": "Architectural Intelligence: How Designers and Architects Created the Digital Landscape",
+      "sub": "Molly Wright Steenson",
+      "author": "Molly Wright Steenson",
+      "publisher": "The MIT Press",
+      "year": 2022,
+      "isbn13": "9780262546782",
+      "why": "It shows how architects such as Christopher Alexander, Cedric Price and the MIT Architecture Machine Group shaped the digital tools and interfaces designers use today.",
+      "source": "https://www.penguinrandomhouse.com/books/657750/architectural-intelligence-by-molly-wright-steenson/",
+      "url": "books.html#isbn-9780262546782",
+      "tags": [
+        "architecture",
+        "computational",
+        "ai",
+        "design-tools"
+      ]
+    },
+    {
+      "id": "isbn-9780262553919",
+      "dept": "books",
+      "title": "The Stack (10th anniversary edition): On Software and Sovereignty",
+      "sub": "Benjamin H. Bratton",
+      "author": "Benjamin H. Bratton",
+      "publisher": "The MIT Press",
+      "year": 2026,
+      "isbn13": "9780262553919",
+      "why": "It gives designers a model of planetary-scale computation as one layered architecture, from Earth and Cloud to City, Interface and User.",
+      "source": "https://www.penguin.com.au/books/the-stack-10th-anniversary-edition-with-new-preface-by-the-author-9780262553919",
+      "url": "books.html#isbn-9780262553919",
+      "tags": [
+        "philosophy",
+        "future",
+        "computational",
+        "urbanism"
+      ]
+    },
+    {
+      "id": "isbn-9781119075592",
+      "dept": "books",
+      "title": "Smart Cities: A Spatialised Intelligence",
+      "sub": "Antoine Picon",
+      "author": "Antoine Picon",
+      "publisher": "Wiley",
+      "year": 2015,
+      "isbn13": "9781119075592",
+      "why": "It explains how sensors, data and computation turn the city itself into a spatial intelligence that architects must design with.",
+      "source": "https://www.wiley-vch.de/en/areas-interest/engineering/smart-cities-978-1-119-07559-2",
+      "url": "books.html#isbn-9781119075592",
+      "tags": [
+        "urbanism",
+        "computational",
+        "future",
+        "ai"
+      ]
+    },
+    {
+      "id": "isbn-9780470772980",
+      "dept": "books",
+      "title": "The Autopoiesis of Architecture, Volume I: A New Framework for Architecture",
+      "sub": "Patrik Schumacher",
+      "author": "Patrik Schumacher",
+      "publisher": "Wiley",
+      "year": 2010,
+      "isbn13": "9780470772980",
+      "why": "It sets out the theoretical framework behind parametric design, written by a partner at Zaha Hadid Architects.",
+      "source": "https://www.wiley-vch.de/en/areas-interest/engineering/the-autopoiesis-of-architecture-volume-i-978-0-470-77298-0",
+      "url": "books.html#isbn-9780470772980",
+      "tags": [
+        "architecture",
+        "philosophy",
+        "computational"
+      ]
+    },
+    {
+      "id": "isbn-9781119979289",
+      "dept": "books",
+      "title": "Scripting Cultures: Architectural Design and Programming",
+      "sub": "Mark Burry",
+      "author": "Mark Burry",
+      "publisher": "Wiley",
+      "year": 2013,
+      "isbn13": "9781119979289",
+      "why": "It explains why designers should script, drawing on Burry's computational work on Gaudí's Sagrada Família.",
+      "source": "https://www.wiley.com/en-us/shop/general-introductory-architecture/scripting-cultures-architectural-design-and-programming-p-9781119979289",
+      "url": "books.html#isbn-9781119979289",
+      "tags": [
+        "architecture",
+        "computational",
+        "design-tools",
+        "gaudi"
+      ]
+    },
+    {
+      "id": "isbn-9780679762904",
+      "dept": "books",
+      "title": "Being Digital",
+      "sub": "Nicholas Negroponte",
+      "author": "Nicholas Negroponte",
+      "publisher": "Vintage",
+      "year": 1996,
+      "isbn13": "9780679762904",
+      "why": "Negroponte's widely translated bestseller on how digital technology reshapes everyday life remains a reference for anyone designing digital products and spaces.",
+      "source": "https://www.penguinrandomhouse.com/books/120521/being-digital-by-nicholas-negroponte/",
+      "url": "books.html#isbn-9780679762904",
+      "tags": [
+        "future",
+        "philosophy",
+        "computational"
+      ]
+    }
+  ]
+}

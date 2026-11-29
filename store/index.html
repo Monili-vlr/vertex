@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store · Monili VLR</title>
+<meta name="description" content="The Monili VLR store: things you make yourself, books for designers, and best sellers checked one by one.">
+<link rel="stylesheet" href="https://monili-vlr.github.io/mobile.css">
+<style>
+:root{--ink:#1A1A1A;--paper:#FFFFFF;--sun:#FFB703;--grey:#4D4D4D;--soft:#F5F5F2;--hair:#E6E6E6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--hair)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.pill{display:inline-flex;padding:6px 12px;border-radius:999px;border:1px solid var(--hair);color:var(--ink);text-decoration:none;font-weight:800;font-size:.9rem}
+.pill:hover{border-color:var(--ink)}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:48px 0 10px;font-weight:800}
+.lead{color:var(--grey);max-width:60ch;margin:0 0 30px}
+.depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:56px}
+.dept{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:20px;background:var(--soft);color:var(--ink);text-decoration:none;border:1.5px solid transparent;min-height:230px}
+a.dept:hover{border-color:var(--ink)}
+.dept .n{font:700 .75rem/1 ui-monospace,"Cascadia Code",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8A5A00}
+.dept h2{margin:0;font-size:1.5rem}
+.dept p{margin:0;color:var(--grey)}
+.dept .go{margin-top:auto;font-weight:800}
+.dept.dark{background:#120a0d;color:#e9dfd8}.dept.dark p{color:#b5a39b}.dept.dark .n{color:#E8B04A}
+.dept.soon{opacity:.7}
+.dept .soonTag{align-self:flex-start;font-size:.75rem;font-weight:800;background:#fff;border-radius:999px;padding:4px 10px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="pill" href="https://monili-vlr.github.io/">Monili VLR</a></div></header>
+<main class="wrap">
+  <h1>Store</h1>
+  <p class="lead">Three departments, each with one job. They point to each other only when two things really belong together.</p>
+  <section class="depts" id="depts"></section>
+</main>
+<script>
+fetch('catalog.json').then(function(r){return r.json()}).then(function(cat){
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  document.getElementById('depts').innerHTML=cat.departments.map(function(d,k){
+    var soon=d.status==='soon',n=cat.items.filter(function(i){return i.dept===d.id}).length;
+    var inner='<span class="n">0'+(k+1)+'</span><h2>'+esc(d.name)+'</h2><p>'+esc(d.blurb)+'</p>'+(soon?'<span class="soonTag">Coming soon</span>':'<span class="go">'+(n?n+' '+(n===1?'item':'items')+' · ':'')+'Open →</span>');
+    var cls='dept'+(d.id==='books'?' dark':'')+(soon?' soon':'');
+    return soon?'<div class="'+cls+'">'+inner+'</div>':'<a class="'+cls+'" href="'+esc(d.url)+'">'+inner+'</a>';
+  }).join('');
+});
+</script>
+</body>
+</html>
