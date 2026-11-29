@@ -1,0 +1,36 @@
+# Books department: daily hunt for the most read titles on our topics, covers included.
+# Free: GitHub Actions on a public repository, Open Library without a key.
+name: books-hunt
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  push:
+    paths:
+      - "store/books.config.json"
+      - "tools/books/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: books-hunt
+  cancel-in-progress: false
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --prefix tools/books --no-audit --no-fund
+      - run: node tools/books/hunt.mjs
+      - name: Publish changes
+        run: |
+          if [ -n "$(git status --porcelain store)" ]; then
+            git config user.name "books-hunt"
+            git config user.email "books-hunt@users.noreply.github.com"
+            git add store/catalog.json store/covers
+            git commit -m "Books: daily hunt update"
+            git push
+          fi
