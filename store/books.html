@@ -87,7 +87,7 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0 14px;font-wei
   var $=function(s){return document.querySelector(s)};
   var TOPIC={architecture:'Architecture',computational:'Computational design','design-tools':'Digital tools',philosophy:'Philosophy',future:'Future',barcelona:'Barcelona',gaudi:'Gaudí',ai:'AI',fabrication:'Fabrication',urbanism:'Urbanism'};
   var COVERS=['#7A2443','#3b2530','#5a3a1c','#2c3a4a','#4a2a3a','#1f3a33'];
-  var books=[],topic='';
+  var books=[],topic='',BUY={};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){
     var list=books.filter(function(b){return !topic||b.tags.indexOf(topic)>=0});
@@ -97,11 +97,11 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0 14px;font-wei
         '<div class="info"><div class="meta">'+esc(b.publisher)+' · '+esc(b.year)+' · ISBN '+esc(b.isbn13)+'</div>'+
         (b.why?'<p class="why">'+esc(b.why)+'</p>':'')+
         '<div class="tags">'+b.tags.map(function(t){return '<i>'+esc(TOPIC[t]||t)+'</i>'}).join('')+'</div>'+
-        '<button type="button" class="res" data-isbn="'+esc(b.isbn13)+'" data-title="'+esc(b.title)+'">Reserve</button></div></article>';
+        ''+(BUY.url?'<a class="res" style="text-align:center;text-decoration:none" rel="sponsored noopener" target="_blank" href="'+esc(BUY.url.replace('{isbn}',b.isbn13))+'">'+esc(BUY.label||'Buy')+'</a>':'')+'<button type="button" class="res" data-isbn="'+esc(b.isbn13)+'" data-title="'+esc(b.title)+'">Reserve</button></div></article>';
     }).join(''):'<p class="empty">No book on this topic yet.</p>';
   }
   fetch('catalog.json').then(function(r){return r.json()}).then(function(cat){
-    books=cat.items.filter(function(i){return i.dept==='books'});
+    BUY=cat.book_buy||{};books=cat.items.filter(function(i){return i.dept==='books'});
     var used={};books.forEach(function(b){b.tags.forEach(function(t){used[t]=1})});
     var f=$('#filters');f.innerHTML='<button type="button" class="on" data-t="">All</button>'+Object.keys(TOPIC).filter(function(t){return used[t]}).map(function(t){return '<button type="button" data-t="'+t+'">'+TOPIC[t]+'</button>'}).join('');
     f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;topic=b.dataset.t;[].forEach.call(f.children,function(x){x.classList.toggle('on',x===b)});render()});

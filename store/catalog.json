@@ -244,5 +244,10 @@
         "computational"
       ]
     }
-  ]
+  ],
+  "book_buy": {
+    "_note": "Affiliate link per book. {isbn} is replaced. Empty url = only Reserve. Fill it after the free Awin / Casa del Libro sign-up.",
+    "url": "",
+    "label": "Buy"
+  }
 }
