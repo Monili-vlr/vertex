@@ -8,6 +8,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import jpeg from 'jpeg-js';
+
+// A scan of a blank or inner page is mostly white with almost no dark ink: not a front cover.
+export function blankPage(buf) {
+  try {
+    const im = jpeg.decode(buf, { maxMemoryUsageInMB: 256 });
+    let w = 0, dk = 0, n = 0;
+    for (let i = 0; i < im.data.length; i += 16) { const L = im.data[i] * 0.3 + im.data[i + 1] * 0.59 + im.data[i + 2] * 0.11; n++; if (L > 225) w++; if (L < 110) dk++; }
+    return w / n > 0.85 && dk / n < 0.022;
+  } catch { return true; }
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const STORE = path.join(ROOT, 'store');
@@ -70,7 +81,7 @@ async function saveCover(isbn, coverId) {
   try {
     const r = await fetch(`https://covers.openlibrary.org/b/id/${coverId}-L.jpg`, { headers: UA });
     const buf = Buffer.from(await r.arrayBuffer());
-    if (!r.ok || buf.length < 2000) return null; // the "no cover" placeholder is tiny
+    if (!r.ok || buf.length < 2000 || blankPage(buf)) return null; // tiny = placeholder; mostly white = inner page
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, buf);
     return `covers/${isbn}.jpg`;
@@ -108,7 +119,7 @@ async function hunt() {
   const seenWorks = new Set(current.map((i) => i.work).filter(Boolean));
   const fresh = [], perTopic = {};
   for (const x of ranked) {
-    if (chosen.length + fresh.length >= CFG.target) break;
+    if (fresh.length >= CFG.target * 2) break;
     if (seenWorks.has(x.doc.key)) { const old = current.find((i) => i.work === x.doc.key); old.score = x.score; old.tags = [...new Set([...old.tags, ...x.tags])]; continue; }
     const tq = x.topics[0], cap = CFG.topics.find((t) => t.q === tq)?.max || CFG.max_per_topic || 99;
     if ((perTopic[tq] || 0) >= cap) continue;
@@ -117,26 +128,41 @@ async function hunt() {
     fresh.push({ x, v });
     perTopic[tq] = (perTopic[tq] || 0) + 1;
   }
+  // Final choice, topic by topic in turns, so no topic floods the shelf. Inside a topic a title already
+  // on the shelf keeps its place unless a newcomer beats it by keep_margin.
   const others = current.filter((i) => !CFG.pinned.includes(i.isbn13));
-  const pool = [...others.map((i) => ({ item: i, s: (i.score || 0) * CFG.keep_margin })), ...fresh.map((f) => ({ f, s: f.x.score }))].sort((a, b) => b.s - a.s);
-  for (const p of pool) {
-    if (chosen.length >= CFG.target) break;
-    if (p.item) { chosen.push(p.item); continue; }
-    const { x, v } = p.f;
-    const title = [x.doc.title, x.doc.subtitle].filter(Boolean).join(': ');
-    const authors = (x.doc.author_name || []).slice(0, 2).join(', ');
-    chosen.push({
-      id: 'isbn-' + v.isbn, dept: 'books', title, sub: authors, author: authors, publisher: v.publisher, year: v.year, isbn13: v.isbn,
-      work: x.doc.key, score: x.score, auto: true,
-      why: `Among the most read books on ${x.topics[0]}.`,
-      source: `https://openlibrary.org${x.doc.key}`, url: 'books.html#isbn-' + v.isbn, tags: x.tags.slice(0, 5), coverId: v.cover,
-    });
+  const groups = new Map(CFG.topics.map((t) => [t.q, []]));
+  const put = (q, e) => (groups.get(q) || groups.set(q, []).get(q)).push(e);
+  for (const i of others) put(i.topic || CFG.topics[0].q, { item: i, s: (i.score || 0) * CFG.keep_margin });
+  for (const f of fresh) put(f.x.topics[0], { f, s: f.x.score });
+  for (const g of groups.values()) g.sort((a, b) => b.s - a.s);
+  const make = ({ x, v }) => ({
+    id: 'isbn-' + v.isbn, dept: 'books', title: [x.doc.title, x.doc.subtitle].filter(Boolean).join(': '),
+    sub: (x.doc.author_name || []).slice(0, 2).join(', '), author: (x.doc.author_name || []).slice(0, 2).join(', '),
+    publisher: v.publisher, year: v.year, isbn13: v.isbn, work: x.doc.key, topic: x.topics[0], score: x.score, auto: true,
+    why: 'Among the most read books on ' + x.topics[0] + '.',
+    source: 'https://openlibrary.org' + x.doc.key, url: 'books.html#isbn-' + v.isbn, tags: x.tags.slice(0, 5), coverId: v.cover,
+  });
+  for (let round = 0; chosen.length < CFG.target; round++) {
+    let took = false;
+    for (const [q, g] of groups) {
+      const cap = CFG.topics.find((t) => t.q === q)?.max || CFG.max_per_topic || 99;
+      if (round >= cap || !g[round] || chosen.length >= CFG.target) continue;
+      chosen.push(g[round].item || make(g[round].f)); took = true;
+    }
+    if (!took) break;
   }
   for (const b of chosen) {
+    // recheck kept covers too (hand-picked ones are trusted)
+    const f = path.join(STORE, 'covers', b.isbn13 + '.jpg');
+    if (!CFG.pinned.includes(b.isbn13) && fs.existsSync(f) && blankPage(fs.readFileSync(f))) { if (!DRY) fs.unlinkSync(f); delete b.cover; }
     const c = await saveCover(b.isbn13, b.coverId);
     if (c) b.cover = c;
     delete b.coverId;
   }
+  // covers of books no longer in the shop are deleted
+  const used = new Set(chosen.map((b) => b.isbn13 + '.jpg'));
+  if (!DRY) for (const f of fs.readdirSync(path.join(STORE, 'covers'))) if (!used.has(f)) fs.unlinkSync(path.join(STORE, 'covers', f));
   const added = chosen.filter((b) => !keep.has(b.isbn13)).length, removed = current.filter((i) => !chosen.includes(i)).length;
   cat.items = cat.items.filter((i) => i.dept !== 'books').concat(chosen);
   cat.vocabulary = [...new Set([...cat.vocabulary, ...CFG.topics.flatMap((t) => t.tags)])];
