@@ -29,7 +29,7 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0 14px;font-wei
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:18px 0 40px}
 .book{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .cover{aspect-ratio:3/4;padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--paper);position:relative}
-.cover b{font-size:1.25rem;line-height:1.15;font-weight:800;text-wrap:balance}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.cover b{font-size:1.25rem;line-height:1.15;font-weight:800;text-wrap:balance}
 .cover span{font:600 .78rem/1.3 ui-monospace,"Cascadia Code",monospace;opacity:.85}
 .cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:rgba(0,0,0,.25)}
 .info{padding:14px 16px 16px;display:grid;gap:8px;flex:1}
@@ -93,14 +93,14 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0 14px;font-wei
     var list=books.filter(function(b){return !topic||b.tags.indexOf(topic)>=0});
     $('#grid').innerHTML=list.length?list.map(function(b,k){
       var c=COVERS[(b.title.length+k)%COVERS.length];
-      return '<article class="book" id="isbn-'+esc(b.isbn13)+'"><div class="cover" style="background:linear-gradient(160deg,'+c+' 0%,#120a0d 140%)"><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span></div>'+
+      return '<article class="book" id="isbn-'+esc(b.isbn13)+'"><div class="cover" style="background:linear-gradient(160deg,'+c+' 0%,#120a0d 140%)">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="Cover of '+esc(b.title)+'" loading="lazy" onerror="this.remove()">':'')+'<b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span></div>'+
         '<div class="info"><div class="meta">'+esc(b.publisher)+' · '+esc(b.year)+' · ISBN '+esc(b.isbn13)+'</div>'+
         (b.why?'<p class="why">'+esc(b.why)+'</p>':'')+
         '<div class="tags">'+b.tags.map(function(t){return '<i>'+esc(TOPIC[t]||t)+'</i>'}).join('')+'</div>'+
         ''+(BUY.url?'<a class="res" style="text-align:center;text-decoration:none" rel="sponsored noopener" target="_blank" href="'+esc(BUY.url.replace('{isbn}',b.isbn13))+'">'+esc(BUY.label||'Buy')+'</a>':'')+'<button type="button" class="res" data-isbn="'+esc(b.isbn13)+'" data-title="'+esc(b.title)+'">Reserve</button></div></article>';
     }).join(''):'<p class="empty">No book on this topic yet.</p>';
   }
-  fetch('catalog.json').then(function(r){return r.json()}).then(function(cat){
+  fetch('catalog.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(cat){
     BUY=cat.book_buy||{};books=cat.items.filter(function(i){return i.dept==='books'});
     var used={};books.forEach(function(b){b.tags.forEach(function(t){used[t]=1})});
     var f=$('#filters');f.innerHTML='<button type="button" class="on" data-t="">All</button>'+Object.keys(TOPIC).filter(function(t){return used[t]}).map(function(t){return '<button type="button" data-t="'+t+'">'+TOPIC[t]+'</button>'}).join('');

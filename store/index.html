@@ -38,7 +38,7 @@ a.dept:hover{border-color:var(--ink)}
   <section class="depts" id="depts"></section>
 </main>
 <script>
-fetch('catalog.json').then(function(r){return r.json()}).then(function(cat){
+fetch('catalog.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(cat){
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   document.getElementById('depts').innerHTML=cat.departments.map(function(d,k){
     var soon=d.status==='soon',n=cat.items.filter(function(i){return i.dept===d.id}).length;

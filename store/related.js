@@ -8,7 +8,7 @@
   var base = me ? me.src.replace(/[^/]*$/, '') : 'store/';
   var hosts = [].slice.call(document.querySelectorAll('[data-related]'));
   if (!hosts.length) return;
-  fetch(base + 'catalog.json').then(function (r) { return r.json(); }).then(function (cat) {
+  fetch(base + 'catalog.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (cat) {
     var depts = {}; cat.departments.forEach(function (d) { depts[d.id] = d; });
     hosts.forEach(function (host) {
       var dept = host.dataset.dept || '', tags = (host.dataset.tags || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
