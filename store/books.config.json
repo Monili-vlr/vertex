@@ -1,0 +1,466 @@
+{
+  "_note": "Drives the automatic book hunt (tools/books/hunt.mjs, run every day by GitHub Actions). Add a topic = add a block here; no code change.",
+  "target": 100,
+  "min_score": 2,
+  "keep_margin": 1.2,
+  "languages": [
+    "eng",
+    "spa",
+    "ita"
+  ],
+  "blocked": [
+    "for dummies",
+    "exam ",
+    "study guide",
+    "coloring",
+    "colouring",
+    "notebook",
+    "computer architecture",
+    "computer organization",
+    "computer organisation",
+    "software",
+    "microprocessor",
+    "microcomputer",
+    "network",
+    "enterprise",
+    "database",
+    "python",
+    "game",
+    "aircraft",
+    "advertising",
+    "marketing",
+    "economics",
+    "money",
+    "solutions architect",
+    "risc",
+    "processor",
+    "operating system",
+    "java",
+    "programming language",
+    "machine design",
+    "cloud",
+    "neural information",
+    "computer science",
+    "computers",
+    "computer systems",
+    "engineering and technology",
+    "learning sciences",
+    "education",
+    "painting",
+    "painter",
+    "sculpt",
+    "electrical",
+    "household",
+    "domestic life",
+    "biography",
+    "chip",
+    "npu",
+    "soc design",
+    "woodwork",
+    "civil engineering",
+    "algorithms, architectures",
+    "signal processing",
+    "interconnect",
+    "reconfigurable",
+    "heterogeneous",
+    "design patterns",
+    "legend",
+    "fairy",
+    "elfin",
+    "circuit",
+    "vlsi",
+    "semiconductor",
+    "telecommunication",
+    "interview",
+    "public sector",
+    "in research",
+    "autonomous systems"
+  ],
+  "pinned": [
+    "9780262534024",
+    "9780262545150",
+    "9780262515801",
+    "9780262546782",
+    "9780262553919",
+    "9781119075592",
+    "9780470772980",
+    "9781119979289",
+    "9780679762904"
+  ],
+  "topics": [
+    {
+      "q": "parametric architecture",
+      "tags": [
+        "architecture",
+        "computational",
+        "design-tools"
+      ],
+      "must": [
+        "parametric"
+      ]
+    },
+    {
+      "q": "computational design architecture",
+      "tags": [
+        "architecture",
+        "computational"
+      ],
+      "must": [
+        "computation",
+        "algorithm",
+        "digital",
+        "parametric",
+        "scripting"
+      ]
+    },
+    {
+      "q": "digital architecture",
+      "tags": [
+        "architecture",
+        "computational",
+        "design-tools"
+      ],
+      "must": [
+        "digital",
+        "computer-aided",
+        "cad",
+        "virtual"
+      ]
+    },
+    {
+      "q": "algorithmic architecture",
+      "tags": [
+        "architecture",
+        "computational"
+      ],
+      "must": [
+        "algorithm",
+        "computation",
+        "code",
+        "scripting"
+      ]
+    },
+    {
+      "q": "generative design",
+      "tags": [
+        "computational",
+        "design-tools",
+        "generative-ai"
+      ],
+      "must": [
+        "generative"
+      ]
+    },
+    {
+      "q": "grasshopper rhino",
+      "tags": [
+        "design-tools",
+        "3d",
+        "computational"
+      ],
+      "must": [
+        "grasshopper",
+        "rhino"
+      ],
+      "built": false,
+      "min_year": 2016
+    },
+    {
+      "q": "architecture artificial intelligence",
+      "tags": [
+        "architecture",
+        "ai",
+        "future"
+      ],
+      "must": [
+        "artificial intelligence",
+        " ai ",
+        "ai:",
+        "machine learning",
+        "neural"
+      ]
+    },
+    {
+      "q": "machine learning architecture design",
+      "tags": [
+        "ai",
+        "architecture",
+        "computational"
+      ],
+      "must": [
+        "machine learning",
+        "neural",
+        "artificial intelligence"
+      ]
+    },
+    {
+      "q": "diffusion architecture",
+      "tags": [
+        "generative-ai",
+        "ai",
+        "architecture"
+      ],
+      "must": [
+        "diffusion"
+      ],
+      "min_year": 2022
+    },
+    {
+      "q": "stable diffusion",
+      "tags": [
+        "generative-ai",
+        "ai",
+        "rendering"
+      ],
+      "must": [
+        "stable diffusion",
+        "diffusion model"
+      ],
+      "built": false,
+      "min_year": 2022
+    },
+    {
+      "q": "midjourney",
+      "tags": [
+        "generative-ai",
+        "ai",
+        "rendering"
+      ],
+      "must": [
+        "midjourney"
+      ],
+      "built": false,
+      "min_year": 2022
+    },
+    {
+      "q": "generative ai design",
+      "tags": [
+        "generative-ai",
+        "ai",
+        "design-tools"
+      ],
+      "must": [
+        "generative ai",
+        "generative artificial",
+        "image generation",
+        "text-to-image"
+      ],
+      "built": false,
+      "min_year": 2022,
+      "also": [
+        "design",
+        "art",
+        "image",
+        "visual",
+        "creative",
+        "render"
+      ]
+    },
+    {
+      "q": "architectural visualization",
+      "tags": [
+        "rendering",
+        "3d",
+        "architecture"
+      ],
+      "must": [
+        "visuali",
+        "render",
+        "presentation",
+        "representation"
+      ]
+    },
+    {
+      "q": "architectural rendering",
+      "tags": [
+        "rendering",
+        "architecture"
+      ],
+      "must": [
+        "render",
+        "illustration",
+        "perspective"
+      ]
+    },
+    {
+      "q": "3d modeling architecture",
+      "tags": [
+        "3d",
+        "design-tools",
+        "architecture"
+      ],
+      "must": [
+        "3d",
+        "three-dimensional",
+        "modeling",
+        "modelling"
+      ]
+    },
+    {
+      "q": "blender architecture",
+      "tags": [
+        "3d",
+        "rendering",
+        "design-tools"
+      ],
+      "must": [
+        "blender"
+      ],
+      "built": false,
+      "min_year": 2016
+    },
+    {
+      "q": "sketchup",
+      "tags": [
+        "3d",
+        "design-tools"
+      ],
+      "must": [
+        "sketchup"
+      ],
+      "built": false,
+      "min_year": 2016
+    },
+    {
+      "q": "building information modeling",
+      "tags": [
+        "bim",
+        "design-tools",
+        "architecture"
+      ],
+      "must": [
+        "bim",
+        "building information"
+      ],
+      "min_year": 2016,
+      "max": 4
+    },
+    {
+      "q": "revit architecture",
+      "tags": [
+        "bim",
+        "design-tools"
+      ],
+      "must": [
+        "revit"
+      ],
+      "built": false,
+      "min_year": 2016
+    },
+    {
+      "q": "digital fabrication architecture",
+      "tags": [
+        "fabrication",
+        "architecture",
+        "computational"
+      ],
+      "must": [
+        "fabrication",
+        "3d printing",
+        "manufactur"
+      ]
+    },
+    {
+      "q": "robotic fabrication architecture",
+      "tags": [
+        "fabrication",
+        "future",
+        "architecture"
+      ],
+      "must": [
+        "robot"
+      ]
+    },
+    {
+      "q": "history of architectural drawing",
+      "tags": [
+        "design-tools",
+        "architecture",
+        "philosophy"
+      ],
+      "must": [
+        "drawing",
+        "representation",
+        "perspective",
+        "drafting",
+        "orthographic"
+      ]
+    },
+    {
+      "q": "design thinking architecture theory",
+      "tags": [
+        "philosophy",
+        "architecture"
+      ],
+      "must": [
+        "design thinking",
+        "design theory",
+        "how designers think",
+        "design process"
+      ]
+    },
+    {
+      "q": "future of architecture",
+      "tags": [
+        "future",
+        "architecture",
+        "philosophy"
+      ],
+      "must": [
+        "future",
+        "tomorrow",
+        "next"
+      ]
+    },
+    {
+      "q": "smart cities",
+      "tags": [
+        "urbanism",
+        "future",
+        "computational"
+      ],
+      "must": [
+        "smart cit",
+        "digital cit",
+        "sensing",
+        "data"
+      ],
+      "max": 4
+    },
+    {
+      "q": "gaudi geometry",
+      "tags": [
+        "gaudi",
+        "barcelona",
+        "architecture"
+      ],
+      "must": [
+        "gaud"
+      ]
+    }
+  ],
+  "built": [
+    "architectur",
+    "architect",
+    "building",
+    "urban",
+    "city",
+    "cities",
+    "interior",
+    "landscape",
+    "construction",
+    "bim",
+    "revit",
+    "rhino",
+    "grasshopper",
+    "sketchup",
+    "parametric",
+    "gaudi",
+    "built environment",
+    "housing",
+    "house design",
+    "space design",
+    "spatial"
+  ],
+  "max_per_topic": 7
+}

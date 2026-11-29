@@ -77,7 +77,7 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0 14px;font-wei
 
   <div data-related data-dept="books" data-tags="architecture,computational,design-tools" data-title="Also in the store"></div>
 
-  <p class="note">Every title, author, publisher and ISBN on this page was checked on the page of its publisher or of the publisher's distributor. Orders are not open yet: reserving costs nothing and commits you to nothing.</p>
+  <p class="note">Titles are found and checked automatically every day: each ISBN is verified against its edition record before it appears here. Orders are not open yet: reserving costs nothing and commits you to nothing.</p>
 </main>
 
 <div class="modal" id="modal"><form id="wantf"><p id="wantt">Reserve this book</p><input type="email" required placeholder="email" autocomplete="email"><button type="submit" class="res">Reserve</button><p class="ok" hidden></p><small>Controller: Monili VLR. Purpose: to tell you when you can order this book. Rights: access, rectification, erasure and the others, through the contact form at monili-vlr.github.io/#contact.</small></form></div>
@@ -85,7 +85,7 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0 14px;font-wei
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
-  var TOPIC={architecture:'Architecture',computational:'Computational design','design-tools':'Digital tools',philosophy:'Philosophy',future:'Future',barcelona:'Barcelona',gaudi:'Gaudí',ai:'AI',fabrication:'Fabrication',urbanism:'Urbanism'};
+  var TOPIC={architecture:'Architecture',computational:'Computational design','design-tools':'Digital tools',philosophy:'Philosophy',future:'Future',barcelona:'Barcelona',gaudi:'Gaudí',ai:'AI',fabrication:'Fabrication',urbanism:'Urbanism',rendering:'Rendering','3d':'3D modelling',bim:'BIM','generative-ai':'Generative AI'};
   var COVERS=['#7A2443','#3b2530','#5a3a1c','#2c3a4a','#4a2a3a','#1f3a33'];
   var books=[],topic='',BUY={};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
